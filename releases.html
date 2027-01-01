@@ -302,13 +302,56 @@
                Groups: highlights → new → fixed (omit any that are empty).
                ════════════════════════════════════════════════════════════════ -->
 
+          <article class="release" id="0.6.0">
+            <header class="release-head">
+              <h2 class="release-version">
+                0.6.0
+                <a class="release-anchor" href="#0.6.0" aria-label="Copy link to version 0.6.0">#</a>
+              </h2>
+              <span class="latest-tag">Latest</span>
+              <p class="release-date">1 January 2027</p>
+            </header>
+
+            <section class="change-group highlights">
+              <h3>Highlights</h3>
+              <p class="highlight">Download a Bitcoin account statement from the account’s transactions page with <em>Export CSV</em>, or run <code>bitgarth export transactions Savings</code> with your account name.</p>
+            </section>
+
+            <section class="change-group new">
+              <h3>New</h3>
+              <ul class="change-list">
+                <li>Choose a calendar year, a custom date range, or all available history. Dates follow your BitGarth time zone. Only confirmed transactions appear by default. You can include pending transactions too.</li>
+                <li>Review fees, balances, addresses, and historical fiat values where available. The download summary warns you about gaps in your history.</li>
+                <li>When a required choice is missing, the CLI shows how to find it. In a terminal, it can suggest profiles, wallets, accounts, balance dates, and timestamps for recent prices you entered.</li>
+                <li>Save an API response to a new file with <code>bitgarth api wallets -o wallets.json</code>. The CLI checks your <code>--query</code> before sending the request.</li>
+              </ul>
+            </section>
+
+            <section class="change-group fixed">
+              <h3>Fixed</h3>
+              <ul class="change-list">
+                <li>Bitcoin transactions in hledger journals now follow block order. When history is incomplete, the journal omits balance assertions on those transactions.</li>
+                <li>The <code>user-db sqlcipher</code> command no longer exposes the database key in the operating system’s process list.</li>
+              </ul>
+            </section>
+
+            <section class="change-group notes">
+              <h3>Notes</h3>
+              <ul class="change-list">
+                <li><strong>Update wallet backup scripts.</strong> Replace positional filenames with <code>bitgarth export wallet-data -o backup.zip</code> and <code>bitgarth import wallet-data -i backup.zip</code>.</li>
+                <li>With several saved profiles, specify which one to remove with <code>bitgarth auth logout --profile work</code>, even with <code>--local-only</code>. A default profile or <code>BITGARTH_PROFILE</code> alone no longer selects it.</li>
+                <li><strong>CSV files and saved API responses are unencrypted.</strong> Keep them in a private folder. Both read-only and full-access clients can download statements that link account labels and amounts to public addresses.</li>
+              </ul>
+            </section>
+
+          </article>
+
           <article class="release" id="0.5.1">
             <header class="release-head">
               <h2 class="release-version">
                 0.5.1
                 <a class="release-anchor" href="#0.5.1" aria-label="Copy link to version 0.5.1">#</a>
               </h2>
-              <span class="latest-tag">Latest</span>
               <p class="release-date">29 December 2026</p>
             </header>
 
